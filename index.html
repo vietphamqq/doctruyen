@@ -3,13 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DocTruyen.ai — Nghe truyện bằng giọng AI</title>
-  <meta name="description" content="DocTruyen.ai: nghe truyện chữ bằng giọng AI tiếng Việt ngay trên điện thoại. Đọc mượt: AI biên tập truyện convert cho câu chữ tự nhiên. Miễn phí, không quảng cáo.">
-  <meta property="og:title" content="DocTruyen.ai — Nghe truyện bằng giọng AI">
-  <meta property="og:description" content="Truyện chữ thành sách nói. Giọng AI tiếng Việt chạy ngay trên máy, Đọc mượt cho truyện convert.">
+  <title>App nghe truyện chữ bằng giọng AI tiếng Việt | DocTruyen.ai</title>
+  <meta name="description" content="DocTruyen.ai: app nghe truyện bằng giọng AI tiếng Việt trên iPhone, Android. Nghe truyện web, EPUB, PDF, TXT cả khi khóa máy. Đọc mượt biên tập truyện convert. Miễn phí, không quảng cáo.">
+  <link rel="canonical" href="https://doc-truyen.cloud/">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#e8661c">
+  <meta name="apple-itunes-app" content="app-id=6829383924">
+  <meta property="og:site_name" content="DocTruyen.ai">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:title" content="DocTruyen.ai — App nghe truyện chữ bằng giọng AI">
+  <meta property="og:description" content="Truyện chữ thành sách nói. Giọng AI tiếng Việt chạy ngay trên máy, nghe cả khi khóa màn hình. Đọc mượt cho truyện convert.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://doc-truyen.cloud/">
-  <meta property="og:image" content="https://doc-truyen.cloud/img/01-reader.jpg">
+  <meta property="og:image" content="https://doc-truyen.cloud/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "MobileApplication", "name": "DocTruyen.ai", "alternateName": "DocTruyen.ai - Truyện Audio", "url": "https://doc-truyen.cloud/", "image": "https://doc-truyen.cloud/img/icon-512.png", "screenshot": "https://doc-truyen.cloud/img/01-reader.jpg", "description": "App nghe truyện chữ bằng giọng AI tiếng Việt: đọc truyện trên web, EPUB, PDF, TXT, nghe cả khi khóa máy; Đọc mượt biên tập truyện convert cho câu chữ tự nhiên.", "operatingSystem": "iOS, Android", "applicationCategory": "BookApplication", "inLanguage": "vi", "installUrl": "https://apps.apple.com/vn/app/id6829383924", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "DocTruyen.ai là app gì?", "acceptedAnswer": {"@type": "Answer", "text": "DocTruyen.ai là app nghe truyện chữ bằng giọng AI tiếng Việt cho iPhone, iPad và Android. App đọc to truyện bạn đang đọc trên web, tệp EPUB, PDF, TXT hoặc văn bản bạn dán vào, cả khi khóa màn hình, và tự sang chương sau."}}, {"@type": "Question", "name": "App nghe truyện này có miễn phí không?", "acceptedAnswer": {"@type": "Answer", "text": "Nghe truyện bằng giọng AI chạy trên máy là miễn phí, không quảng cáo, không giới hạn thời gian và không cần tài khoản. Riêng Đọc mượt có chương dùng thử miễn phí, sau đó là gói tháng hoặc gói chương lẻ mua trong app."}}, {"@type": "Question", "name": "Đọc mượt là gì?", "acceptedAnswer": {"@type": "Answer", "text": "Đọc mượt dùng AI biên tập lại truyện convert (dịch máy từ tiếng Trung) thành câu tiếng Việt tự nhiên, giữ nguyên ý và giữ tên nhân vật thống nhất giữa các chương. Bạn luôn có thể bấm Xem bản gốc để so lại."}}, {"@type": "Question", "name": "Nghe truyện có cần mạng không?", "acceptedAnswer": {"@type": "Answer", "text": "Giọng đọc AI tải về máy một lần, sau đó nghe không cần mạng. Chỉ khi mở trang web hoặc dùng Đọc mượt thì mới cần kết nối."}}, {"@type": "Question", "name": "App đọc được những loại tệp nào?", "acceptedAnswer": {"@type": "Answer", "text": "DocTruyen.ai mở được EPUB, PDF, TXT, Word và sách Kindle không DRM. Tệp TXT gõ mã cũ như TCVN3, VNI cũng tự nhận đúng font."}}, {"@type": "Question", "name": "Có bản Android không?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Bản Android đang thử nghiệm kín trên CH Play: vào nhóm DocTruyen.ai dùng thử bằng đúng Gmail dùng CH Play, rồi bấm Become a tester để tải."}}]}]</script>
   <style>
     :root {
       --bg: #f7f3ec; --bg2: #efe7db; --card: #fffdf9; --ink: #2a2520; --muted: #6f665c;
@@ -98,6 +109,10 @@
     .cta .stores { justify-content: center; margin-top: 8px; }
     .cta .steps { margin: 12px auto 0; }
 
+    .faq { max-width: 760px; margin: 0 auto; }
+    .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .faq details p { color: var(--muted); margin-top: 8px; }
     footer { padding: 36px 0 56px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
     footer p { margin-bottom: 8px; }
     footer .en { font-style: italic; font-size: 13px; }
@@ -134,14 +149,14 @@
 <div class="wrap">
   <nav>
     <a class="brand" href="./"><span class="mark">D</span>DocTruyen.ai</a>
-    <div class="links"><a href="#doc-muot">Đọc mượt</a><a href="#tinh-nang">Tính năng</a><a href="#gia">Giá</a><a href="app/support/">Hỗ trợ</a></div>
+    <div class="links"><a href="#doc-muot">Đọc mượt</a><a href="#tinh-nang">Tính năng</a><a href="#gia">Giá</a><a href="#hoi-dap">Hỏi đáp</a><a href="app/support/">Hỗ trợ</a></div>
   </nav>
 
   <div class="hero">
     <div>
       <a class="pill" href="#doc-muot">Mới · Đọc mượt cho truyện convert →</a>
       <h1>Truyện chữ thành <em>sách nói</em>, ngay trên điện thoại</h1>
-      <p class="lead">Giọng AI tiếng Việt tự nhiên đọc cả khi khóa máy, tự sang chương sau. Mở trang truyện bạn đang đọc, tệp EPUB, PDF hay TXT, rồi bấm nghe.</p>
+      <p class="lead">App nghe truyện chữ bằng giọng AI tiếng Việt tự nhiên, đọc cả khi khóa máy, tự sang chương sau. Mở trang truyện bạn đang đọc, tệp EPUB, PDF hay TXT, rồi bấm nghe.</p>
       <div class="stores">
     <a class="store" href="https://apps.apple.com/vn/app/id6829383924" aria-label="Tải DocTruyen.ai trên App Store">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
@@ -250,6 +265,23 @@
         <h3>Đọc mượt · Dùng thử miễn phí</h3>
         <ul><li>Chương dùng thử miễn phí cho máy mới</li><li>Sau đó gói tháng hoặc gói chương lẻ, mua trong app</li><li>Mặc định vẫn đọc bản gốc, Đọc mượt là tùy chọn</li></ul>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="hoi-dap">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Hỏi đáp</p>
+      <h2>Câu hỏi <em>thường gặp</em></h2>
+    </div>
+    <div class="faq">
+      <details><summary>DocTruyen.ai là app gì?</summary><p>DocTruyen.ai là app nghe truyện chữ bằng giọng AI tiếng Việt cho iPhone, iPad và Android. App đọc to truyện bạn đang đọc trên web, tệp EPUB, PDF, TXT hoặc văn bản bạn dán vào, cả khi khóa màn hình, và tự sang chương sau.</p></details>
+      <details><summary>App nghe truyện này có miễn phí không?</summary><p>Nghe truyện bằng giọng AI chạy trên máy là miễn phí, không quảng cáo, không giới hạn thời gian và không cần tài khoản. Riêng Đọc mượt có chương dùng thử miễn phí, sau đó là gói tháng hoặc gói chương lẻ mua trong app.</p></details>
+      <details><summary>Đọc mượt là gì?</summary><p>Đọc mượt dùng AI biên tập lại truyện convert (dịch máy từ tiếng Trung) thành câu tiếng Việt tự nhiên, giữ nguyên ý và giữ tên nhân vật thống nhất giữa các chương. Bạn luôn có thể bấm Xem bản gốc để so lại.</p></details>
+      <details><summary>Nghe truyện có cần mạng không?</summary><p>Giọng đọc AI tải về máy một lần, sau đó nghe không cần mạng. Chỉ khi mở trang web hoặc dùng Đọc mượt thì mới cần kết nối.</p></details>
+      <details><summary>App đọc được những loại tệp nào?</summary><p>DocTruyen.ai mở được EPUB, PDF, TXT, Word và sách Kindle không DRM. Tệp TXT gõ mã cũ như TCVN3, VNI cũng tự nhận đúng font.</p></details>
+      <details><summary>Có bản Android không?</summary><p>Có. Bản Android đang thử nghiệm kín trên CH Play: vào nhóm DocTruyen.ai dùng thử bằng đúng Gmail dùng CH Play, rồi bấm Become a tester để tải.</p></details>
     </div>
   </div>
 </section>

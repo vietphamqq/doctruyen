@@ -4,73 +4,145 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DocTruyen.ai — Nghe truyện bằng giọng AI</title>
-  <meta name="description" content="Ứng dụng DocTruyen.ai: nghe truyện bằng giọng AI tiếng Việt, ngay trên điện thoại.">
+  <meta name="description" content="DocTruyen.ai: nghe truyện chữ bằng giọng AI tiếng Việt ngay trên điện thoại. Đọc mượt: AI biên tập truyện convert cho câu chữ tự nhiên. Miễn phí, không quảng cáo.">
+  <meta property="og:title" content="DocTruyen.ai — Nghe truyện bằng giọng AI">
+  <meta property="og:description" content="Truyện chữ thành sách nói. Giọng AI tiếng Việt chạy ngay trên máy, Đọc mượt cho truyện convert.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://doc-truyen.cloud/">
+  <meta property="og:image" content="https://doc-truyen.cloud/img/01-reader.jpg">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-      font-size: 15px; line-height: 1.7;
-      color: #2a2520; background: #f7f3ec;
-      padding: 0 16px;
+    :root {
+      --bg: #f7f3ec; --bg2: #efe7db; --card: #fffdf9; --ink: #2a2520; --muted: #6f665c;
+      --line: #e6ddd0; --acc: #e8661c; --acc-ink: #b9501a; --bezel: #1d1b19;
     }
-    .wrap { max-width: 740px; margin: 0 auto; padding: 48px 0 80px; }
-    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; color: #6f665c; font-weight: 600; }
-    .mark { width: 32px; height: 32px; border-radius: 8px; background: #e8661c; color: #fffdf9;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 16px; line-height: 1.65;
+           color: var(--ink); background: var(--bg); }
+    a { color: var(--acc-ink); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none; }
+    .mark { width: 34px; height: 34px; border-radius: 9px; background: var(--acc); color: #fffdf9;
             display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; font-weight: 700; }
-    h1 { font-size: 28px; font-weight: 700; margin-bottom: 6px; }
-    .subtitle { color: #6f665c; font-size: 14px; margin-bottom: 24px; }
-    h2 { font-size: 18px; font-weight: 600; margin: 36px 0 10px;
-         border-left: 3px solid #e8661c; padding-left: 12px; }
-    p  { margin-bottom: 12px; }
-    ul { margin: 8px 0 12px 20px; }
-    li { margin-bottom: 6px; }
-    a  { color: #b9501a; }
-    .en { color: #6f665c; font-size: 13.5px; font-style: italic; margin-top: -6px; margin-bottom: 14px; }
-    li .en { display: block; margin: 2px 0 0; }
-    .badge { display: inline-block; background: #efe7db; color: #6f665c; border-radius: 4px;
-             font-size: 12px; font-weight: 600; padding: 2px 8px; margin-bottom: 20px; }
-    .card { background: #fffdf9; border: 1px solid #e6ddd0; border-radius: 12px; padding: 20px 24px; margin-bottom: 12px; }
-    table { width: 100%; border-collapse: collapse; margin: 12px 0; background: #fffdf9; }
-    th, td { text-align: left; vertical-align: top; padding: 10px 12px; font-size: 14px; border-bottom: 1px solid #e6ddd0; }
-    th { background: #efe7db; font-weight: 600; }
-    td .en { font-size: 12.5px; margin: 2px 0 0; }
-    .updated { font-size: 13px; color: #6f665c; margin-top: 48px; }
-    .stores { display: flex; flex-wrap: wrap; gap: 12px; margin: 4px 0 8px; }
-    .store { display: inline-flex; align-items: center; gap: 12px; min-width: 230px;
-             background: #000; color: #fff; text-decoration: none; border-radius: 12px;
-             padding: 10px 20px 10px 16px; border: 1px solid #000;
+    nav .links a { color: var(--muted); text-decoration: none; font-size: 14px; margin-left: 18px; }
+    nav .links a:hover { color: var(--ink); }
+
+    .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; padding: 32px 0 72px; }
+    .pill { display: inline-block; background: #fbe3d3; color: var(--acc-ink); font-size: 13px; font-weight: 600;
+            border-radius: 999px; padding: 4px 12px; margin-bottom: 16px; text-decoration: none; }
+    h1 { font-size: 46px; line-height: 1.12; font-weight: 800; letter-spacing: -0.8px; margin-bottom: 16px; }
+    h1 em, h2 em { font-style: normal; color: var(--acc); }
+    .lead { font-size: 18px; color: var(--muted); margin-bottom: 28px; max-width: 520px; }
+    .ticks { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; font-size: 14px; color: var(--muted); }
+    .ticks li::before { content: "✓"; color: var(--acc); font-weight: 700; margin-right: 6px; }
+
+    .phone { position: relative; width: 100%; max-width: 290px; margin: 0 auto; aspect-ratio: 1206 / 2622;
+             border-radius: 44px; background: var(--bezel); padding: 10px;
+             box-shadow: 0 30px 60px -20px rgba(42,37,32,.35), 0 10px 20px -10px rgba(42,37,32,.2); }
+    .phone img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 34px; }
+    .hero .phone { max-width: 320px; transform: rotate(2deg); }
+    .glow { position: relative; }
+    .glow::before { content: ""; position: absolute; inset: 8% 0; background: radial-gradient(closest-side, #f6cfb4, transparent);
+                    z-index: -1; }
+
+    .stores { display: flex; flex-wrap: wrap; gap: 12px; }
+    .store { display: inline-flex; align-items: center; gap: 12px; min-width: 230px; background: #000; color: #fff;
+             text-decoration: none; border-radius: 12px; padding: 10px 20px 10px 16px; border: 1px solid #000;
              box-shadow: 0 2px 8px rgba(42,37,32,.18); transition: transform .15s, box-shadow .15s; }
     .store:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(42,37,32,.25); }
-    .store:focus-visible { outline: 3px solid #e8661c; outline-offset: 2px; }
+    .store:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
     .store svg { width: 30px; height: 30px; flex: none; }
     .store span { display: flex; flex-direction: column; line-height: 1.2; }
     .store small { font-size: 11.5px; opacity: .85; letter-spacing: .02em; }
     .store b { font-size: 19px; font-weight: 600; }
-    .steps { font-size: 13.5px; color: #6f665c; margin: 6px 0 28px; }
-    @media (max-width: 520px) { .store { flex: 1 1 100%; justify-content: center; } }
-    .note { font-size: 13.5px; color: #6f665c; }
-    @media (max-width: 520px) { th, td { padding: 8px; font-size: 13px; } }
+    .steps { font-size: 13.5px; color: var(--muted); margin-top: 10px; max-width: 520px; }
+
+    section { padding: 72px 0; }
+    .band { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--acc); margin-bottom: 8px; }
+    h2 { font-size: 34px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 14px; }
+    .center { text-align: center; max-width: 680px; margin: 0 auto 44px; }
+    .center p { color: var(--muted); font-size: 17px; }
+
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; max-width: 720px; margin: 0 auto; }
+    .compare figure { text-align: center; }
+    .compare figcaption { margin-top: 18px; font-weight: 700; }
+    .compare figcaption span { display: block; font-weight: 400; font-size: 14px; color: var(--muted); }
+    .tag { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 3px 10px; margin-bottom: 14px; }
+    .tag.before { background: var(--bg2); color: var(--muted); }
+    .tag.after { background: #fbe3d3; color: var(--acc-ink); }
+    .smooth-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+    .point { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; font-size: 15px; }
+    .point b { display: block; margin-bottom: 4px; }
+
+    .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 36px 0; }
+    .feature.flip .text { order: 2; }
+    .feature .text { max-width: 440px; }
+    .feature .text p { color: var(--muted); font-size: 17px; }
+    .feature .phone { max-width: 270px; }
+
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .grid3 figure { text-align: center; }
+    .grid3 .phone { max-width: 230px; }
+    .grid3 figcaption { margin-top: 18px; font-weight: 700; }
+    .grid3 figcaption span { display: block; font-weight: 400; font-size: 14px; color: var(--muted); }
+
+    .price { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 820px; margin: 0 auto; }
+    .price .point { background: var(--card); padding: 24px; }
+    .price h3 { font-size: 20px; margin-bottom: 6px; }
+    .price ul { margin: 10px 0 0 18px; color: var(--muted); font-size: 15px; }
+
+    .cta { text-align: center; }
+    .cta .stores { justify-content: center; margin-top: 8px; }
+    .cta .steps { margin: 12px auto 0; }
+
+    footer { padding: 36px 0 56px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
+    footer p { margin-bottom: 8px; }
+    footer .en { font-style: italic; font-size: 13px; }
+
+    @media (max-width: 860px) {
+      h1 { font-size: 36px; }
+      h2 { font-size: 28px; }
+      .hero { grid-template-columns: 1fr; gap: 48px; padding-bottom: 48px; }
+      .hero .phone { max-width: 260px; }
+      .feature { grid-template-columns: 1fr; gap: 28px; text-align: center; }
+      .feature.flip .text { order: 0; }
+      .feature .text { margin: 0 auto; }
+      .grid3 { grid-template-columns: 1fr; gap: 44px; }
+      .smooth-points, .price { grid-template-columns: 1fr; }
+      nav .links { display: none; }
+      section { padding: 56px 0; }
+    }
+    @media (max-width: 520px) {
+      .compare { gap: 14px; }
+      .compare .phone { border-radius: 26px; padding: 6px; }
+      .compare .phone img { border-radius: 21px; }
+      .store { flex: 1 1 100%; justify-content: center; }
+    }
     @media (prefers-color-scheme: dark) {
-      body { background: #11151d; color: #ece7df; }
-      .card, table { background: #1a202c; border-color: #2a3140; }
-      th { background: #242b39; }
-      th, td { border-color: #2a3140; }
-      .subtitle, .en, .brand, .updated { color: #a3a9b5; }
-      .badge { background: #242b39; color: #a3a9b5; }
+      :root { --bg: #11151d; --bg2: #242b39; --card: #1a202c; --ink: #ece7df; --muted: #a3a9b5;
+              --line: #2a3140; --acc-ink: #f0904a; --bezel: #000; }
+      .pill, .tag.after { background: #3a2618; }
+      .glow::before { background: radial-gradient(closest-side, #3a2618, transparent); }
       .store { border-color: #3a4250; box-shadow: none; }
-      .steps { color: #a3a9b5; }
-      .note { color: #a3a9b5; }
-      a { color: #f0904a; }
     }
   </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="brand"><div class="mark">D</div>DocTruyen.ai</div>
-  <h1>Nghe truyện bằng giọng AI, ngay trên điện thoại</h1>
-  <p class="subtitle">DocTruyen.ai cho iPhone và Android · Listen to stories in a natural Vietnamese AI voice, on your phone</p>
+  <nav>
+    <a class="brand" href="./"><span class="mark">D</span>DocTruyen.ai</a>
+    <div class="links"><a href="#doc-muot">Đọc mượt</a><a href="#tinh-nang">Tính năng</a><a href="#gia">Giá</a><a href="app/support/">Hỗ trợ</a></div>
+  </nav>
 
-  <div class="stores">
+  <div class="hero">
+    <div>
+      <a class="pill" href="#doc-muot">Mới · Đọc mượt cho truyện convert →</a>
+      <h1>Truyện chữ thành <em>sách nói</em>, ngay trên điện thoại</h1>
+      <p class="lead">Giọng AI tiếng Việt tự nhiên đọc cả khi khóa máy, tự sang chương sau. Mở trang truyện bạn đang đọc, tệp EPUB, PDF hay TXT, rồi bấm nghe.</p>
+      <div class="stores">
     <a class="store" href="https://apps.apple.com/vn/app/id6829383924" aria-label="Tải DocTruyen.ai trên App Store">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
       <span><small>Tải trên · Download on the</small><b>App Store</b></span>
@@ -80,23 +152,131 @@
       <span><small>Android · Google Play</small><b>Become a tester</b></span>
     </a>
   </div>
-  <p class="steps">Android đang thử nghiệm kín: trước tiên vào nhóm <a href="https://groups.google.com/g/doctruyen-dung-thu">DocTruyen.ai dùng thử</a> (đăng nhập đúng Gmail dùng CH Play), rồi bấm “Become a tester” để tải.</p>
-
-  <div class="card">
-    <ul>
-      <li>Giọng AI tiếng Việt tự nhiên chạy ngay trên máy; nghe cả khi tắt màn hình, không cần mạng.</li>
-      <li>Văn học Việt Nam đã hết bản quyền, nghe ngay: Nam Cao, Vũ Trọng Phụng, Ngô Tất Tố…</li>
-      <li>Nghe tệp TXT/EPUB hay văn bản của bạn, hoặc trang bạn đang đọc trong trình duyệt của ứng dụng.</li>
-      <li>Câu đang đọc được tô sáng; ba giao diện Giấy, Đêm, Sepia; hẹn giờ tắt.</li>
-      <li>Miễn phí, không quảng cáo. Đọc mượt: AI biên tập truyện convert cho câu chữ tự nhiên (50 chương dùng thử).</li>
-    </ul>
+      <p class="steps">Android đang thử nghiệm kín: trước tiên vào nhóm <a href="https://groups.google.com/g/doctruyen-dung-thu">DocTruyen.ai dùng thử</a> (đăng nhập đúng Gmail dùng CH Play), rồi bấm “Become a tester” để tải.</p>
+      <ul class="ticks"><li>Không quảng cáo</li><li>Giọng chạy ngay trên máy</li><li>iPhone, iPad, Android</li></ul>
+    </div>
+    <div class="glow"><div class="phone"><img src="img/01-reader.jpg" alt="Màn hình đọc truyện, câu đang đọc được tô sáng" width="1206" height="2622"></div></div>
   </div>
+</div>
 
-  <p class="note">DocTruyen.ai không cung cấp nội dung từ các trang web. Bạn tự mở những trang bạn đọc và cần tôn trọng bản quyền của tác giả, nhà xuất bản.</p>
-  <p class="en">DocTruyen.ai does not provide content from websites. You open the pages you read yourself and must respect the rights of authors and publishers.</p>
+<section class="band" id="doc-muot">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Đọc mượt</p>
+      <h2>Truyện convert, <em>đọc mượt</em> như bản dịch</h2>
+      <p>Truyện convert dịch máy từ tiếng Trung, chủ vị đảo lộn, từ Hán Việt dày đặc. Đọc mượt dùng AI biên tập lại từng chương thành câu tiếng Việt tự nhiên, vẫn giữ nguyên ý.</p>
+    </div>
+    <div class="compare">
+      <figure>
+        <span class="tag before">Trước</span>
+        <div class="phone"><img src="img/smooth-before.jpg" alt="Chương truyện convert gốc" loading="lazy" width="1320" height="2868"></div>
+        <figcaption>Bản convert gốc<span>“một đạo thân ảnh gầy gò…”</span></figcaption>
+      </figure>
+      <figure>
+        <span class="tag after">Sau</span>
+        <div class="phone"><img src="img/smooth-after.jpg" alt="Cùng chương sau khi Đọc mượt" loading="lazy" width="1320" height="2868"></div>
+        <figcaption>Sau khi Đọc mượt<span>“Một bóng người gầy gò…”</span></figcaption>
+      </figure>
+    </div>
+    <div class="smooth-points">
+      <div class="point"><b>Giữ nguyên ý</b>Có kiểm tra để AI không bỏ đoạn hay rút gọn. Muốn so lại, bấm “Xem bản gốc”.</div>
+      <div class="point"><b>Tên nhân vật thống nhất</b>Một bảng tên riêng cho cả truyện, văn phong theo thể loại: tiên hiệp, cổ đại, hiện đại.</div>
+      <div class="point"><b>Không phải chờ</b>App biên tập trước chương kế tiếp. Bản đã biên tập lưu trên máy, nghe lại không tốn thêm.</div>
+    </div>
+  </div>
+</section>
 
-  <p><a href="app/support/">Hỗ trợ · Support</a> &nbsp;·&nbsp; <a href="app/privacy/">Quyền riêng tư · Privacy</a> &nbsp;·&nbsp; <a href="mailto:phamquangquocviet@gmail.com">Liên hệ · Contact</a></p>
-  <p><a href="chrome/">Tiện ích Chrome DocTruyen.ai · Chrome extension</a></p>
+<div class="wrap" id="tinh-nang">
+  <section style="padding-bottom:0">
+    <div class="center">
+      <p class="eyebrow">Tính năng</p>
+      <h2>Nghe truyện <em>thoải mái</em>, cả đêm</h2>
+    </div>
+    <div class="feature">
+      <div class="text">
+        <h2>Nghe khi <em>tắt màn hình</em></h2>
+        <p>Khóa máy, bỏ túi, app vẫn đọc tiếp và tự sang chương sau. Hẹn giờ tắt khi ngủ, chỉnh tốc độ từ 0,75 đến 2×.</p>
+      </div>
+      <div class="phone"><img src="img/04-player.jpg" alt="Trình phát với hẹn giờ và tốc độ" loading="lazy" width="1206" height="2622"></div>
+    </div>
+    <div class="feature flip">
+      <div class="text">
+        <h2>Giọng đọc <em>chạy ngay trên máy</em></h2>
+        <p>Giọng AI tiếng Việt tải về một lần, sau đó nghe không cần mạng và miễn phí. Có giọng nhẹ cho máy cũ và giọng tự nhiên hơn cho máy mạnh.</p>
+      </div>
+      <div class="phone"><img src="img/07-voice.jpg" alt="Chọn giọng đọc" loading="lazy" width="1206" height="2622"></div>
+    </div>
+  </section>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="grid3">
+      <figure>
+        <div class="phone"><img src="img/03-discover.jpg" alt="Văn học Việt Nam có sẵn" loading="lazy" width="1206" height="2622"></div>
+        <figcaption>Văn học Việt Nam, nghe ngay<span>Nam Cao, Ngô Tất Tố, Vũ Trọng Phụng…</span></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img src="img/06-add.jpg" alt="Thêm truyện từ tệp hoặc link" loading="lazy" width="1206" height="2622"></div>
+        <figcaption>Mở PDF, EPUB, TXT<span>Hoặc dán link, dán văn bản, nghe ngay</span></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img src="img/02-library.jpg" alt="Thư viện truyện" loading="lazy" width="1206" height="2622"></div>
+        <figcaption>Nghe tiếp đúng chỗ<span>Thư viện lưu ngay trên máy</span></figcaption>
+      </figure>
+    </div>
+    <div class="feature flip" style="margin-top:40px">
+      <div class="text">
+        <h2>Giao diện <em>Đêm</em></h2>
+        <p>Ba giao diện Giấy, Sepia và Đêm. Câu đang đọc được tô sáng để mắt theo kịp giọng đọc, chữ to nhỏ tùy ý.</p>
+      </div>
+      <div class="phone"><img src="img/05-reader-dark.jpg" alt="Giao diện Đêm" loading="lazy" width="1206" height="2622"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="gia">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Giá</p>
+      <h2>Miễn phí để nghe, <em>không quảng cáo</em></h2>
+    </div>
+    <div class="price">
+      <div class="point">
+        <h3>Nghe truyện · Miễn phí</h3>
+        <ul><li>Giọng AI chạy trên máy, không giới hạn thời gian</li><li>Không quảng cáo, không cần tài khoản</li><li>Văn học Việt Nam, tệp và trang web của bạn</li></ul>
+      </div>
+      <div class="point">
+        <h3>Đọc mượt · Dùng thử miễn phí</h3>
+        <ul><li>Chương dùng thử miễn phí cho máy mới</li><li>Sau đó gói tháng hoặc gói chương lẻ, mua trong app</li><li>Mặc định vẫn đọc bản gốc, Đọc mượt là tùy chọn</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Bắt đầu nghe <em>ngay hôm nay</em></h2>
+      <div class="stores">
+    <a class="store" href="https://apps.apple.com/vn/app/id6829383924" aria-label="Tải DocTruyen.ai trên App Store">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      <span><small>Tải trên · Download on the</small><b>App Store</b></span>
+    </a>
+    <a class="store" href="https://play.google.com/apps/testing/ai.doctruyen.app" aria-label="Trở thành người thử DocTruyen.ai trên Google Play">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#34A853" d="M3.6 2.3c.4-.2.9-.2 1.4.1l11.3 6.5-2.9 3.1z"/><path fill="#EA4335" d="m3.6 21.7 9.8-9.7 2.9 3.1L5 21.6c-.5.3-1 .3-1.4.1z"/><path fill="#FBBC04" d="m16.3 8.9 3.8 2.2c.7.4.7 1.4 0 1.8l-3.8 2.2-2.9-3.1z"/></svg>
+      <span><small>Android · Google Play</small><b>Become a tester</b></span>
+    </a>
+  </div>
+      <p class="steps">Android đang thử nghiệm kín: trước tiên vào nhóm <a href="https://groups.google.com/g/doctruyen-dung-thu">DocTruyen.ai dùng thử</a> (đăng nhập đúng Gmail dùng CH Play), rồi bấm “Become a tester” để tải.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <p><a href="app/support/">Hỗ trợ · Support</a> &nbsp;·&nbsp; <a href="app/privacy/">Quyền riêng tư · Privacy</a> &nbsp;·&nbsp; <a href="mailto:phamquangquocviet@gmail.com">Liên hệ · Contact</a> &nbsp;·&nbsp; <a href="chrome/">Tiện ích Chrome · Chrome extension</a></p>
+    <p>DocTruyen.ai không cung cấp nội dung từ các trang web. Bạn tự mở những trang bạn đọc và cần tôn trọng bản quyền của tác giả, nhà xuất bản.</p>
+    <p class="en">DocTruyen.ai does not provide content from websites. You open the pages you read yourself and must respect the rights of authors and publishers.</p>
+  </footer>
 </div>
 </body>
 </html>
